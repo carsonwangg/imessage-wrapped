@@ -49,3 +49,14 @@
 
 @media (max-width: 760px) { .guide { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .guide .hl { animation: none; } }
+
+/* One-line Terminal install */
+.term { margin-top: 16px; border-radius: 24px; padding: 24px 24px 22px; background: #111113; border: 1px solid #2C2C2E; }
+.term p { font-size: 16px; line-height: 1.5; color: #AEAEB2; margin: 0; }
+.term p b { color: #fff; }
+.term .cmd { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 8px 8px 8px 18px; border-radius: 14px; background: #000; border: 1px solid #2C2C2E; }
+.term code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; background: none; padding: 0; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; color: #fff; }
+.term .copy { flex-shrink: 0; height: 36px; padding: 0 16px; border: 0; border-radius: 10px; background: #0062F0; color: #fff; font: 700 14px -apple-system, BlinkMacSystemFont, sans-serif; cursor: pointer; }
+.term .copy:hover { filter: brightness(1.08); }
+.term .small { font-size: 14px; color: #8E8E93; margin-top: 12px; }
+.term .small a { color: #AEAEB2; }

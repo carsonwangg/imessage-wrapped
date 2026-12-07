@@ -18,6 +18,12 @@ The app isn't signed with a paid Apple developer account yet, so macOS stops it 
 2. Open **System Settings > Privacy & Security**, scroll down to Security, and click **Open Anyway** next to "iMessage Wrapped was blocked". Enter your password, then click **Open**.
 3. The app asks for **Full Disk Access** so it can read your Messages history. It opens the right Settings page and shows you what to switch on.
 
+Comfortable with Terminal? This one line does steps 1 and 2 for you (it downloads the app, copies it into Applications and opens it). You can [read the script](docs/install.sh) first:
+
+```bash
+curl -fsSL https://texts26.xyz/install | bash
+```
+
 You only do this once. When you're done, choose **Uninstall** on the last slide (or from the app menu). It moves the app to the Trash and switches its Full Disk Access back off.
 
 ## Privacy
