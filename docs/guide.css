@@ -1,0 +1,51 @@
+/* The picture-by-picture setup guide, shared by the home page and the download page. */
+.guide { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; counter-reset: g; }
+.guide > li { counter-increment: g; border-radius: 24px; padding: 14px 14px 24px; background: #111113; border: 1px solid #2C2C2E; display: flex; flex-direction: column; }
+.guide .pic { position: relative; height: 216px; border-radius: 16px; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(70% 80% at 0% 0%, rgba(94,92,230,.22), transparent 70%), radial-gradient(70% 80% at 100% 100%, rgba(10,132,255,.2), transparent 70%), #E9E9EE; }
+.guide .pic::before { content: counter(g); position: absolute; left: 12px; top: 12px; width: 30px; height: 30px; border-radius: 50%;
+  background: #0062F0; color: #fff; font: 800 15px/30px -apple-system, BlinkMacSystemFont, sans-serif; text-align: center; }
+.guide .cap { padding: 18px 10px 0; font-size: 16px; line-height: 1.5; color: #AEAEB2; }
+.guide .cap b { display: block; color: #fff; font-size: 18px; margin-bottom: 4px; }
+.guide .go { align-self: flex-start; margin: 16px 10px 0; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px;
+  border-radius: 20px; background: #0062F0; color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; }
+.guide .go:hover { filter: brightness(1.08); }
+
+/* macOS-style bits drawn in the pictures */
+.guide .mac { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; color: #1D1D1F; text-align: left; }
+.guide .hl { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #FF9F0A; animation: hl 1.6s ease-in-out infinite; }
+@keyframes hl { 50% { box-shadow: 0 0 0 3px #fff, 0 0 0 9px rgba(255,159,10,.55); } }
+.guide .mbtn { display: block; height: 26px; border-radius: 13px; font-size: 12px; font-weight: 600; line-height: 26px; text-align: center; }
+
+/* 1: drag */
+.guide .drag { display: flex; align-items: center; gap: 18px; }
+.guide .drag img { width: 76px; height: 76px; }
+.guide .drag .lbl { font-size: 11px; color: #3A3A3C; text-align: center; margin-top: 4px; }
+.guide .drag .arrow { width: 70px; height: 24px; }
+.guide .drag .folder { width: 80px; height: 66px; }
+
+/* 2: the "Not Opened" alert */
+.guide .alert { width: 200px; padding: 12px 14px 12px; border-radius: 18px; background: rgba(255,255,255,.96); box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.guide .alert svg { width: 26px; height: 26px; }
+.guide .alert .t { font-size: 12px; font-weight: 700; line-height: 1.25; margin-top: 6px; }
+.guide .alert .s { font-size: 9.5px; line-height: 1.35; color: #3A3A3C; margin-top: 4px; }
+.guide .alert .trash { margin-top: 10px; background: #0A84FF; color: #fff; opacity: .35; }
+.guide .alert .done { margin-top: 6px; background: #E5E5EA; color: #1D1D1F; }
+
+/* 3 and 4: System Settings rows */
+.guide .set { width: 270px; }
+.guide .set .h { font-size: 12px; font-weight: 700; margin: 0 4px 6px; }
+.guide .set .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px;
+  background: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.1); font-size: 11px; line-height: 1.35; }
+.guide .set .row + .row { margin-top: 6px; }
+.guide .set .dim { opacity: .45; }
+.guide .set .anyway { flex-shrink: 0; height: 22px; line-height: 22px; padding: 0 10px; border-radius: 11px; background: #E5E5EA; font-size: 11px; font-weight: 600; }
+.guide .set .app { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.guide .set .app img { width: 22px; height: 22px; }
+.guide .set .tgl { flex-shrink: 0; width: 34px; height: 20px; border-radius: 10px; background: #34C759; position: relative; }
+.guide .set .tgl::after { content: ""; position: absolute; right: 2px; top: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+.guide .set .tgl.off { background: #D1D1D6; }
+.guide .set .tgl.off::after { right: auto; left: 2px; }
+
+@media (max-width: 760px) { .guide { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .guide .hl { animation: none; } }

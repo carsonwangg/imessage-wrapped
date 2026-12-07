@@ -1,11 +1,26 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><style>
-html,body{margin:0;width:640px;height:400px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;-webkit-font-smoothing:antialiased}
+<!DOCTYPE html>
+<!-- Background of the DMG window (640 x 480). Rendered to app/Resources/dmg-background.tiff.
+     Finder draws the two icons on top at (160, 175) and (480, 175). -->
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:640px;height:480px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;-webkit-font-smoothing:antialiased;color:#1D1D1F}
 body{background:radial-gradient(55% 60% at 8% 0%,rgba(94,92,230,.16),transparent 70%),radial-gradient(50% 60% at 100% 100%,rgba(10,132,255,.14),transparent 70%),#FBFBFD}
-h1{position:absolute;top:40px;left:0;right:0;margin:0;text-align:center;font-size:22px;font-weight:700;letter-spacing:-.02em;color:#1D1D1F}
-p{position:absolute;bottom:34px;left:0;right:0;margin:0;text-align:center;font-size:13px;color:#86868B}
-svg{position:absolute;left:256px;top:176px}
+h1{position:absolute;top:30px;left:0;right:0;margin:0;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;font-size:22px;font-weight:700;letter-spacing:-.02em}
+.arrow{position:absolute;left:256px;top:146px}
+.n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#0062F0;color:#fff;font-size:11px;font-weight:800;margin-right:8px;vertical-align:1px}
+.panel{position:absolute;left:28px;right:28px;top:300px;height:150px;border-radius:16px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.07);padding:16px 20px;box-sizing:border-box}
+.panel h2{margin:0;font-size:13px;font-weight:700}
+.panel h2 span{font-weight:400;color:#86868B}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.col p{margin:10px 0 0;font-size:12px;line-height:1.4;color:#3A3A3C}
+.pill{display:inline-block;height:24px;line-height:24px;padding:0 16px;border-radius:12px;background:#E5E5EA;font-size:12px;font-weight:600;box-shadow:0 0 0 2px #fff,0 0 0 4px #FF9F0A}
 </style></head><body>
 <h1>Drag iMessage Wrapped into Applications</h1>
-<svg width="128" height="48" viewBox="0 0 128 48"><path d="M8 24 H104" stroke="#0A84FF" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12"/><path d="M98 10 L116 24 L98 38" fill="none" stroke="#0A84FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<p>Then open it from your Applications folder.</p>
+<svg class="arrow" width="128" height="48" viewBox="0 0 128 48"><path d="M8 24 H104" stroke="#0A84FF" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12"/><path d="M98 10 L116 24 L98 38" fill="none" stroke="#0A84FF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="panel">
+  <h2>Then open it from Applications. <span>The first time, macOS stops it:</span></h2>
+  <div class="cols">
+    <div class="col"><span class="pill">Done</span><p><span class="n">1</span>Click Done. Don't click Move to Trash.</p></div>
+    <div class="col"><span class="pill">Open Anyway</span><p><span class="n">2</span>In System Settings &gt; Privacy &amp; Security, scroll down and click Open Anyway.</p></div>
+  </div>
+</div>
 </body></html>

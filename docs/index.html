@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; img-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>iMessage Wrapped 2026</title>
 <meta name="description" content="Your top 5, your group chat rank, who leaves you on read. Free for Mac.">
@@ -21,6 +21,7 @@
 <meta name="twitter:image" content="https://texts26.xyz/og.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="/guide.css">
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
   :root {
@@ -83,13 +84,6 @@
   .card h3 { font-size: 19px; font-weight: 700; margin-top: 18px; }
   .card p { font-size: 16px; line-height: 1.5; color: var(--muted2); margin-top: 8px; }
 
-  /* steps */
-  .steps { list-style: none; padding: 0; margin: 44px 0 0; display: grid; gap: 14px; max-width: 720px; counter-reset: s; }
-  .steps li { position: relative; padding: 22px 24px 22px 76px; border-radius: 20px; background: #111113; border: 1px solid var(--rule);
-    font-size: 17px; line-height: 1.5; color: rgba(255,255,255,.88); counter-increment: s; }
-  .steps li::before { content: counter(s); position: absolute; left: 22px; top: 20px; width: 34px; height: 34px; border-radius: 50%;
-    background: var(--blue-deep); color: #fff; font-weight: 800; font-size: 16px; display: grid; place-items: center; }
-  .steps b { color: #fff; }
   .note { margin-top: 22px; font-size: 15px; line-height: 1.55; color: var(--muted); max-width: 720px; }
   code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; background: #1C1C1E; padding: 2px 6px; border-radius: 6px; }
 
@@ -170,14 +164,46 @@
   <section id="open">
     <div class="wrap">
       <p class="eyebrow">Opening it the first time</p>
-      <h2>One extra step, once.</h2>
-      <p class="sub">The app isn't signed with a paid Apple developer account yet, so macOS asks you to OK it the first time.</p>
-      <ol class="steps">
-        <li>Open <b>iMessage-Wrapped.dmg</b> and drag <b>iMessage Wrapped</b> into Applications. Open it from Applications. macOS says Apple could not verify it. Click <b>Done</b>.</li>
-        <li>Open <b>System Settings &gt; Privacy &amp; Security</b>, scroll down, and click <b>Open Anyway</b> next to iMessage Wrapped. Enter your password, then click <b>Open</b>.</li>
-        <li>The app asks for <b>Full Disk Access</b> so it can read your Messages history. It opens the right page in Settings and shows you what to switch on.</li>
+      <h2>How to open it.</h2>
+      <p class="sub">The app isn't from the App Store, so macOS asks you to OK it the first time. It takes about a minute.</p>
+      <ol class="guide">
+        <li>
+          <div class="pic mac"><div class="drag">
+            <div><img src="icon.png" alt=""><p class="lbl">iMessage Wrapped</p></div>
+            <svg class="arrow" viewBox="0 0 70 24" aria-hidden="true"><path d="M4 12H56" stroke="#0A84FF" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/><path d="M52 4l10 8-10 8" fill="none" stroke="#0A84FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><svg class="folder" viewBox="0 0 80 66" aria-hidden="true"><path d="M4 10a6 6 0 016-6h20l7 7h33a6 6 0 016 6v39a6 6 0 01-6 6H10a6 6 0 01-6-6z" fill="#64B5F6"/><path d="M4 20h72v36a6 6 0 01-6 6H10a6 6 0 01-6-6z" fill="#90CAF9"/><path d="M40 28l-9 18m9-18l9 18m-14-6h10" stroke="#3B82C4" stroke-width="3" stroke-linecap="round" fill="none"/></svg><p class="lbl">Applications</p></div>
+          </div></div>
+          <p class="cap"><b>Drag it into Applications.</b>Open iMessage-Wrapped.dmg from your Downloads and drag the app onto the folder.</p>
+        </li>
+        <li>
+          <div class="pic mac"><div class="alert">
+            <svg viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="#8E8E93"/><circle cx="13" cy="13" r="6.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M22 14.5L29.5 28h-15z" fill="#FFCC00" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M22 19v4.2" stroke="#1D1D1F" stroke-width="1.7" stroke-linecap="round"/><circle cx="22" cy="25.6" r=".95" fill="#1D1D1F"/></svg>
+            <p class="t">“iMessage Wrapped” Not Opened</p>
+            <p class="s">Apple could not verify “iMessage Wrapped” is free of malware…</p>
+            <span class="mbtn trash">Move to Trash</span>
+            <span class="mbtn done hl">Done</span>
+          </div></div>
+          <p class="cap"><b>Open it, then click Done.</b>macOS stops new apps from outside the App Store the first time. Don't click Move to Trash.</p>
+        </li>
+        <li>
+          <div class="pic mac"><div class="set">
+            <p class="h">Security</p>
+            <div class="row dim"><span>Allow applications from</span><span>App Store &amp; Known Developers</span></div>
+            <div class="row"><span>“iMessage Wrapped” was blocked to protect your Mac.</span><span class="anyway hl">Open Anyway</span></div>
+          </div></div>
+          <p class="cap"><b>Click Open Anyway.</b>It's at the bottom of System Settings &gt; Privacy &amp; Security. Confirm with your password, and the app opens.</p>
+          <a class="go" href="x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Security">Take me there</a>
+        </li>
+        <li>
+          <div class="pic mac"><div class="set">
+            <p class="h">Full Disk Access</p>
+            <div class="row dim"><span class="app">Terminal</span><span class="tgl off"></span></div>
+            <div class="row"><span class="app"><img src="icon.png" alt="">iMessage Wrapped</span><span class="tgl off hl"></span></div>
+          </div></div>
+          <p class="cap"><b>Turn on Full Disk Access.</b>So it can read your Messages history. The app takes you to the right switch. You only do all this once.</p>
+        </li>
       </ol>
-      <p class="note">Comfortable with Terminal? Instead of step 2 you can run <code>xattr -dr com.apple.quarantine "/Applications/iMessage Wrapped.app"</code>.</p>
+      <p class="note">Comfortable with Terminal? Instead of steps 2 and 3, drag the app into Applications and run <code>xattr -dr com.apple.quarantine "/Applications/iMessage Wrapped.app"</code>.</p>
     </div>
   </section>
 
