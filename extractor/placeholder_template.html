@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/IiI6mJbDb/n5hg2CrGm+b3B4BcdaU/feOgbWTMmkRE='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>iMessage Wrapped (data preview)</title>
+<style>body{font:13px/1.4 ui-monospace,Menlo,monospace;background:#111;color:#eee;margin:24px}</style>
+</head>
+<body>
+<p>Placeholder template: shows the raw stats until the real design is built.</p>
+<pre id="out"></pre>
+<script id="wrapped-data" type="application/json"></script>
+<script>
+var el = document.getElementById("wrapped-data");
+var data = JSON.parse(el.textContent || "{}");
+document.getElementById("out").textContent = JSON.stringify(data, null, 2);
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Wrapped Reader: sandboxed, NO network entitlements, so macOS blocks every connection. -->
+	<key>com.apple.security.app-sandbox</key><true/>
+	<!-- Read-only access to exactly two folders: Messages and Contacts. -->
+	<key>com.apple.security.temporary-exception.files.home-relative-path.read-only</key>
+	<array>
+		<string>/Library/Messages/</string>
+		<string>/Library/Application Support/AddressBook/</string>
+	</array>
+</dict>
+</plist>
