@@ -4,7 +4,9 @@ Your year in texts, as a story you tap through: your top 5, your #1, group chat 
 
 It's a small Mac app (about 1.4 MB). Everything is worked out on your Mac, and nothing is uploaded anywhere.
 
-**[Download](https://github.com/carsonwangg/imessage-wrapped/releases/latest/download/iMessage-Wrapped.zip)** · **[Try the demo with sample data](https://texts26.xyz/demo.html)** · **[Website](https://texts26.xyz/)**
+**[Download for Mac](https://github.com/carsonwangg/imessage-wrapped/releases/latest/download/iMessage-Wrapped.dmg)**
+
+[Try the demo with sample data](https://texts26.xyz/demo.html) or visit the [website](https://texts26.xyz/).
 
 Needs macOS 13 or later. Works on Apple Silicon and Intel Macs.
 
@@ -12,7 +14,7 @@ Needs macOS 13 or later. Works on Apple Silicon and Intel Macs.
 
 The app isn't signed with a paid Apple developer account yet, so macOS stops it the first time you open it:
 
-1. Unzip it, drag **iMessage Wrapped** into Applications, and double-click it. macOS says Apple could not verify it. Click **Done**.
+1. Open **iMessage-Wrapped.dmg** and drag **iMessage Wrapped** into Applications. Open it from Applications. macOS says Apple could not verify it. Click **Done**.
 2. Open **System Settings > Privacy & Security**, scroll down to Security, and click **Open Anyway** next to "iMessage Wrapped was blocked". Enter your password, then click **Open**.
 3. The app asks for **Full Disk Access** so it can read your Messages history. It opens the right Settings page and shows you what to switch on.
 
