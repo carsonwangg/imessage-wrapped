@@ -687,7 +687,7 @@
   // ---------- PNG export (drawn by hand on a canvas, no network, no foreignObject) ----------
   function rectOf(el) { var r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; }
   function savePng(mode) {
-    var W = 1080, H = 1920, cv = document.createElement('canvas');
+    var W = 1080, H = 1440, cv = document.createElement('canvas');
     cv.width = W; cv.height = H;
     var x = cv.getContext('2d');
     var FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif';
@@ -700,12 +700,10 @@
       if (x.measureText(s).width > maxW) { while (s.length > 1 && x.measureText(s + '…').width > maxW) s = s.slice(0, -1); s = s.trim() + '…'; }
       txt(s, X, Y, size, weight, color, align);
     }
-    function rr(X, Y, w, h, r) { x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); }
-    x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
-    var cx = 60, cy = 260, cw = 960, ch = 1320;
+    var cx = 0, cy = 0, cw = W, ch = H;   // the card fills the whole image
     var grad = x.createLinearGradient(cx, cy, cx + cw * 0.55, cy + ch);
     grad.addColorStop(0, '#47A3FF'); grad.addColorStop(0.45, '#0A6CF5'); grad.addColorStop(1, '#5B35E6');
-    x.fillStyle = grad; rr(cx, cy, cw, ch, [84, 84, 84, 28]); x.fill();
+    x.fillStyle = grad; x.fillRect(cx, cy, cw, ch);
     txt(YEAR + ' Wrapped', cx + 56, cy + 84, 36, 600, '#fff');
     txt('iMessage', cx + cw - 56, cy + 84, 36, 600, '#fff', 'right');
     var p = avail(D.persona) ? D.persona : {}, T = TYPES[p.type];
@@ -729,8 +727,8 @@
     // footer: where friends can get their own
     x.font = '500 40px ' + FONT; var a1 = 'Get yours at ', w1 = x.measureText(a1).width;
     x.font = '700 40px ' + FONT; var w2 = x.measureText(SITE).width;
-    txt(a1, (W - w1 - w2) / 2, cy + ch + 140, 40, 500, '#8E8E93');
-    txt(SITE, (W - w1 - w2) / 2 + w1, cy + ch + 140, 40, 700, '#fff');
+    txt(a1, (W - w1 - w2) / 2, H - 56, 40, 500, 'rgba(255,255,255,.72)');
+    txt(SITE, (W - w1 - w2) / 2 + w1, H - 56, 40, 700, '#fff');
     var fname = 'imessage-wrapped-' + YEAR + '.png';
     if (NATIVE) {
       var btn = document.getElementById('save-png');
