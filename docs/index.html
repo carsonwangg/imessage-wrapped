@@ -43,6 +43,7 @@
     background: radial-gradient(60% 55% at 12% 0%, rgba(94,92,230,.55), transparent 70%),
                 radial-gradient(55% 55% at 100% 100%, rgba(10,132,255,.45), transparent 70%), #05050A; }
   .hero .wrap { display: grid; grid-template-columns: 1fr 380px; gap: 56px; align-items: center; }
+  .hero .wrap > div { min-width: 0; }
   .hero .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
   .gh { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 18px;
     background: rgba(255,255,255,.1); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
@@ -127,6 +128,11 @@
           Download for Mac</a>
         <a class="btn ghost" href="demo.html">Try the demo</a>
       </div>
+      <div class="term hero-term">
+        <p><b>Have Terminal?</b> Install in one step, with no warning to click through:</p>
+        <div class="cmd"><code id="install-cmd">curl -fsSL https://texts26.xyz/install | bash</code><button type="button" class="copy" data-copy="install-cmd">Copy</button></div>
+        <p class="small">Downloads the app, puts it in Applications and opens it. <a href="/install.sh">Read the script</a>.</p>
+      </div>
       <p class="fine">Free and <a href="https://github.com/carsonwangg/imessage-wrapped">open source</a>. macOS 13 or later, Apple Silicon or Intel. 1.4 MB.</p>
     </div>
     <div>
@@ -204,11 +210,6 @@
           <p class="cap"><b>Turn on Full Disk Access.</b>So it can read your Messages history. The app takes you to the right switch. You only do all this once.</p>
         </li>
       </ol>
-      <div class="term">
-        <p><b>Comfortable with Terminal?</b> Skip steps 1 to 3. Paste this into Terminal and press Return:</p>
-        <div class="cmd"><code id="install-cmd">curl -fsSL https://texts26.xyz/install | bash</code><button type="button" class="copy" data-copy="install-cmd">Copy</button></div>
-        <p class="small">It downloads the app, puts it in Applications and opens it, with no warning to click through. It never asks for your password. <a href="/install.sh">Read the script</a> first if you like.</p>
-      </div>
     </div>
   </section>
 

@@ -23,6 +23,8 @@
   h1 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; font-weight: 800; font-size: clamp(36px, 6vw, 52px); line-height: 1.02; letter-spacing: -.03em; margin-top: 28px; }
   .sub { font-size: 18px; line-height: 1.5; color: #AEAEB2; margin-top: 14px; }
   .sub a { color: #fff; }
+  .wrap > .term { margin-top: 32px; }
+  .wrap > .guide { margin-top: 16px; }
   .back { display: inline-block; margin-top: 28px; color: #8E8E93; font-size: 15px; }
 </style>
 </head>
@@ -31,6 +33,11 @@
     <img class="icon" src="icon.png" alt="">
     <h1>Your download is starting.</h1>
     <p class="sub">Then follow these four steps. It takes about a minute. If the download doesn't start, <a href="https://github.com/carsonwangg/imessage-wrapped/releases/latest/download/iMessage-Wrapped.dmg">click here</a>.</p>
+    <div class="term">
+      <p><b>Comfortable with Terminal?</b> Skip steps 1 to 3. Paste this into Terminal and press Return:</p>
+      <div class="cmd"><code id="install-cmd">curl -fsSL https://texts26.xyz/install | bash</code><button type="button" class="copy" data-copy="install-cmd">Copy</button></div>
+      <p class="small">It downloads the app, puts it in Applications and opens it, with no warning to click through. It never asks for your password. <a href="/install.sh">Read the script</a> first if you like.</p>
+    </div>
     <ol class="guide">
       <li>
         <div class="pic mac"><div class="drag">
@@ -68,11 +75,6 @@
         <p class="cap"><b>Turn on Full Disk Access.</b>So it can read your Messages history. The app takes you to the right switch. You only do all this once.</p>
       </li>
     </ol>
-    <div class="term">
-      <p><b>Comfortable with Terminal?</b> Skip steps 1 to 3. Paste this into Terminal and press Return:</p>
-      <div class="cmd"><code id="install-cmd">curl -fsSL https://texts26.xyz/install | bash</code><button type="button" class="copy" data-copy="install-cmd">Copy</button></div>
-      <p class="small">It downloads the app, puts it in Applications and opens it, with no warning to click through. It never asks for your password. <a href="/install.sh">Read the script</a> first if you like.</p>
-    </div>
     <a class="back" href="/">Back to texts26.xyz</a>
   </div>
 </body>

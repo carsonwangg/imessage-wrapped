@@ -60,3 +60,8 @@
 .term .copy:hover { filter: brightness(1.08); }
 .term .small { font-size: 14px; color: #8E8E93; margin-top: 12px; }
 .term .small a { color: #AEAEB2; }
+.term.hero-term { margin-top: 22px; max-width: 540px; padding: 16px 16px 14px; border-radius: 20px; background: rgba(0,0,0,.35); border-color: rgba(255,255,255,.12); }
+.term.hero-term p { font-size: 15px; }
+.term.hero-term .cmd { margin-top: 10px; }
+.term.hero-term code { font-size: 14px; }
+.term.hero-term .small { font-size: 13px; margin-top: 10px; }
