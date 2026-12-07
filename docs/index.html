@@ -28,84 +28,64 @@
   :root {
     --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
     --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
-    --blue: #0A84FF; --blue-deep: #0062F0; --green: #30D158;
-    --gray: #26252A; --muted: #8E8E93; --muted2: #AEAEB2; --rule: #2C2C2E;
+    --blue: #0A84FF; --blue-deep: #0062F0; --muted: #8E8E93; --muted2: #A1A1A6; --rule: #262628;
   }
   * { box-sizing: border-box; }
-  html { background: #000; color: #fff; font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  html { background: #000; color: #F5F5F7; font-family: var(--font); -webkit-font-smoothing: antialiased; }
   body { margin: 0; }
   a { color: inherit; }
   p, h1, h2, h3 { margin: 0; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
-  /* hero */
-  .hero { position: relative; overflow: hidden; padding: 32px 0 88px;
-    background: radial-gradient(60% 55% at 12% 0%, rgba(94,92,230,.55), transparent 70%),
-                radial-gradient(55% 55% at 100% 100%, rgba(10,132,255,.45), transparent 70%), #05050A; }
-  .hero .wrap { display: grid; grid-template-columns: 1fr 380px; gap: 56px; align-items: center; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; white-space: nowrap; }
+  .brand img { width: 26px; height: 26px; }
+  .gh { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; color: var(--muted2); text-decoration: none; white-space: nowrap; }
+  .gh:hover { color: #fff; }
+  .gh svg { width: 16px; height: 16px; }
+
+  .hero { padding: 40px 0 112px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 360px; gap: 72px; align-items: center; }
   .hero .wrap > div { min-width: 0; }
-  .hero .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
-  .gh { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 18px;
-    background: rgba(255,255,255,.1); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
-  .gh:hover { background: rgba(255,255,255,.16); }
-  .gh svg { width: 17px; height: 17px; }
-  .audit { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 16px;
-    border-radius: 24px; padding: 26px 28px; background: #111113; border: 1px solid var(--rule); }
-  .audit h3 { font-size: 19px; font-weight: 700; }
-  .audit p { font-size: 16px; line-height: 1.5; color: var(--muted2); margin-top: 6px; max-width: 52ch; }
-  .fine a { color: var(--muted2); }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: var(--muted2); }
-  .brand img { width: 28px; height: 28px; }
-  h1 { font-family: var(--display); font-weight: 800; font-size: clamp(48px, 7vw, 84px); line-height: .98; letter-spacing: -.035em; }
-  h1 span { background: linear-gradient(100deg, #64D2FF, #0A84FF 45%, #BF5AF2); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lede { font-size: 20px; line-height: 1.45; color: rgba(255,255,255,.78); margin-top: 22px; max-width: 30ch; }
-  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 26px;
-    font-size: 17px; font-weight: 700; text-decoration: none; transition: transform .15s ease, filter .15s ease; }
-  .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  h1 { font-family: var(--display); font-weight: 800; font-size: clamp(48px, 7vw, 80px); line-height: 1; letter-spacing: -.035em; }
+  h1 span { color: var(--blue); }
+  .lede { font-size: 20px; line-height: 1.45; color: var(--muted2); margin-top: 20px; max-width: 30ch; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .btn { display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 22px; border-radius: 24px;
+    font-size: 16px; font-weight: 600; text-decoration: none; }
   .btn.primary { background: var(--blue-deep); color: #fff; }
-  .btn.ghost { background: rgba(255,255,255,.12); color: #fff; }
-  .btn svg { width: 20px; height: 20px; }
-  .fine { font-size: 14px; color: var(--muted); margin-top: 14px; }
+  .btn.primary:hover { background: #0A6CFF; }
+  .btn.ghost { background: #1C1C1E; color: #fff; }
+  .btn.ghost:hover { background: #2C2C2E; }
+  .btn svg { width: 18px; height: 18px; }
 
-  .device { justify-self: center; width: 380px; padding: 10px; border-radius: 48px; background: #1C1C1E;
-    box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 40px 80px rgba(0,0,0,.6); }
-  .device iframe { display: block; width: 360px; height: 480px; border: 0; border-radius: 38px; background: #000; }
-  .device-cap { text-align: center; font-size: 13px; color: var(--muted); margin-top: 14px; }
+  .device { justify-self: center; width: 360px; padding: 9px; border-radius: 46px; background: #1C1C1E; box-shadow: 0 0 0 1px #2C2C2E; }
+  .device iframe { display: block; width: 342px; height: 456px; border: 0; border-radius: 37px; background: #000; }
 
-  /* sections */
-  section { padding: 88px 0; border-top: 1px solid var(--rule); }
-  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
-  h2 { font-family: var(--display); font-weight: 800; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.05; letter-spacing: -.025em; margin-top: 12px; }
-  .sub { font-size: 18px; line-height: 1.5; color: var(--muted2); margin-top: 14px; max-width: 56ch; }
+  section { padding: 96px 0; }
+  h2 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 4vw, 44px); line-height: 1.08; letter-spacing: -.025em; }
+  .sub { font-size: 18px; line-height: 1.5; color: var(--muted2); margin-top: 14px; max-width: 54ch; }
 
-  /* cards */
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 44px; }
-  .card { border-radius: 24px; padding: 26px; background: #111113; border: 1px solid var(--rule); }
-  .card .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; }
-  .card h3 { font-size: 19px; font-weight: 700; margin-top: 18px; }
-  .card p { font-size: 16px; line-height: 1.5; color: var(--muted2); margin-top: 8px; }
+  .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 44px; }
+  .points div { border-top: 1px solid var(--rule); padding-top: 20px; }
+  .points h3 { font-size: 17px; font-weight: 600; }
+  .points p { font-size: 15px; line-height: 1.55; color: var(--muted2); margin-top: 8px; }
+  .note { margin-top: 40px; font-size: 15px; line-height: 1.55; color: var(--muted); }
+  .note a { color: var(--muted2); }
+  .note a:hover { color: #fff; }
 
-  .note { margin-top: 22px; font-size: 15px; line-height: 1.55; color: var(--muted); max-width: 720px; }
-  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; background: #1C1C1E; padding: 2px 6px; border-radius: 6px; }
-
-  .end { text-align: center; }
-  .end .ctas { justify-content: center; }
-  footer { border-top: 1px solid var(--rule); padding: 32px 0 48px; font-size: 14px; color: var(--muted); }
-  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer { border-top: 1px solid var(--rule); padding: 28px 0 44px; font-size: 13px; color: var(--muted); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+  footer a { color: var(--muted2); }
 
   @media (max-width: 860px) {
-    .hero { padding: 28px 0 64px; } .hero .topbar { margin-bottom: 28px; }
-    .hero .wrap { grid-template-columns: 1fr; gap: 48px; }
-    .grid { grid-template-columns: 1fr; }
+    .hero { padding: 24px 0 80px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 56px; }
+    .points { grid-template-columns: 1fr; gap: 24px; }
+    section { padding: 72px 0; }
   }
-  @media (max-width: 520px) {
-    .brand { white-space: nowrap; font-size: 14px; }
-    .hero .topbar { gap: 12px; }
-    .gh .lbl { display: none; }
-    .gh { width: 36px; padding: 0; justify-content: center; }
-  }
-  @media (max-width: 420px) {
+  @media (max-width: 520px) { .gh .lbl { display: none; } }
+  @media (max-width: 400px) {
     .device { width: 100%; padding: 8px; border-radius: 40px; }
     .device iframe { width: 100%; height: auto; aspect-ratio: 3 / 4; border-radius: 32px; }
   }
@@ -113,66 +93,50 @@
 </head>
 <body>
 
+<div class="wrap topbar">
+  <p class="brand"><img src="icon.png" alt="">iMessage Wrapped 2026</p>
+  <a class="gh" href="https://github.com/carsonwangg/imessage-wrapped"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="lbl">GitHub</span></a>
+</div>
+
 <header class="hero">
-  <div class="wrap topbar">
-    <p class="brand"><img src="icon.png" alt="">iMessage Wrapped 2026</p>
-    <a class="gh" href="https://github.com/carsonwangg/imessage-wrapped"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="lbl">View the code</span></a>
-  </div>
   <div class="wrap">
     <div>
       <h1>Your year,<br><span>in texts.</span></h1>
       <p class="lede">Your top 5, your group chat rank, who leaves you on read.</p>
       <div class="ctas">
-        <a class="btn primary" href="/download">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
-          Download for Mac</a>
+        <a class="btn primary" href="/download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Download for Mac</a>
         <a class="btn ghost" href="demo.html">Try the demo</a>
       </div>
-      <div class="term hero-term">
-        <p><b>Have Terminal?</b> Install in one step, with no warning to click through:</p>
+      <div class="tcmd">
+        <div class="tcmd-head"><span>Or install with Terminal</span><a href="/install.sh">View script</a></div>
         <div class="cmd"><code id="install-cmd">curl -fsSL https://texts26.xyz/install | bash</code><button type="button" class="copy" data-copy="install-cmd">Copy</button></div>
-        <p class="small">Downloads the app, puts it in Applications and opens it. <a href="/install.sh">Read the script</a>.</p>
       </div>
-      <p class="fine">Free and <a href="https://github.com/carsonwangg/imessage-wrapped">open source</a>. macOS 13 or later, Apple Silicon or Intel. 1.4 MB.</p>
     </div>
-    <div>
-      <div class="device"><iframe src="demo.html" title="Demo with sample data" loading="lazy"></iframe></div>
-      <p class="device-cap">The demo uses made-up data. Click to go through it.</p>
-    </div>
+    <div class="device"><iframe src="demo.html" title="Demo with sample data" loading="lazy"></iframe></div>
   </div>
 </header>
 
 <main>
   <section>
     <div class="wrap">
-      <p class="eyebrow">Privacy</p>
       <h2>Your texts never leave your Mac.</h2>
-      <p class="sub">There's no account and no server. All of the work happens on your Mac, and you can check the code yourself.</p>
-      <div class="grid">
-        <div class="card"><div class="ic" style="background:rgba(10,132,255,.18)">🔒</div>
-          <h3>Can't go online</h3>
-          <p>The part that reads your messages runs in Apple's App Sandbox with no internet access at all, so it couldn't send anything if it tried.</p></div>
-        <div class="card"><div class="ic" style="background:rgba(48,209,88,.18)">🧮</div>
-          <h3>Only counts are kept</h3>
-          <p>Your messages are read in memory and turned into totals. Nothing is saved to disk, and people who aren't in your contacts are never named.</p></div>
-        <div class="card"><div class="ic" style="background:rgba(191,90,242,.2)">🗑️</div>
-          <h3>Gone when you're done</h3>
+      <p class="sub">There's no account and no server. Everything happens on your Mac.</p>
+      <div class="points">
+        <div><h3>Can't go online</h3>
+          <p>The part that reads your messages runs in Apple's App Sandbox with no internet access, so it couldn't send anything if it tried.</p></div>
+        <div><h3>Only counts are kept</h3>
+          <p>Messages are read in memory and turned into totals. Nothing is saved, and people who aren't in your contacts are never named.</p></div>
+        <div><h3>Gone when you're done</h3>
           <p>Uninstall from the last slide. It moves the app to the Trash and switches its Full Disk Access back off.</p></div>
       </div>
-      <div class="audit">
-        <div><h3>Check it yourself</h3>
-          <p>Every line of the app is public on GitHub, so you (or a techy friend) can check exactly what it does with your texts before you run it.</p></div>
-        <a class="btn ghost" href="https://github.com/carsonwangg/imessage-wrapped"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="width:20px;height:20px"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Read the code</a>
-      </div>
-      <p class="note">This website counts visits anonymously with Vercel Analytics, with no cookies and nothing that identifies you. The app itself never goes online.</p>
+      <p class="note">The code is public, so anyone can check this. <a href="https://github.com/carsonwangg/imessage-wrapped">Read it on GitHub</a>. This website counts visits anonymously, with no cookies.</p>
     </div>
   </section>
 
   <section id="open">
     <div class="wrap">
-      <p class="eyebrow">Opening it the first time</p>
       <h2>How to open it.</h2>
-      <p class="sub">The app isn't from the App Store, so macOS asks you to OK it the first time. It takes about a minute.</p>
+      <p class="sub">macOS asks you to approve apps from outside the App Store the first time you open them.</p>
       <ol class="guide">
         <li>
           <div class="pic mac"><div class="drag">
@@ -210,26 +174,15 @@
           <p class="cap"><b>Turn on Full Disk Access.</b>So it can read your Messages history. The app takes you to the right switch. You only do all this once.</p>
         </li>
       </ol>
-    </div>
-  </section>
-
-  <section class="end">
-    <div class="wrap">
-      <h2>Ready to see your year?</h2>
-      <div class="ctas" style="margin-top:28px">
-        <a class="btn primary" href="/download">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
-          Download for Mac</a>
-        <a class="btn ghost" href="https://github.com/carsonwangg/imessage-wrapped">View the code</a>
-      </div>
+      <div class="ctas"><a class="btn primary" href="/download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Download for Mac</a></div>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>Free and open source (MIT).</p>
-    <p>Not affiliated with or endorsed by Apple. iMessage is a trademark of Apple Inc.</p>
+    <p>Free and <a href="https://github.com/carsonwangg/imessage-wrapped">open source</a>. Requires macOS 13 or later.</p>
+    <p>Not affiliated with Apple. iMessage is a trademark of Apple Inc.</p>
   </div>
 </footer>
 

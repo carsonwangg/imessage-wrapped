@@ -14,29 +14,28 @@
 <script defer src="/copy.js"></script>
 <style>
   * { box-sizing: border-box; }
-  html { background: #000; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  body { margin: 0; min-height: 100vh;
-    background: radial-gradient(60% 45% at 10% 0%, rgba(94,92,230,.5), transparent 70%), radial-gradient(55% 45% at 100% 100%, rgba(10,132,255,.4), transparent 70%), #05050A; }
+  html { background: #000; color: #F5F5F7; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; }
   p, h1 { margin: 0; }
   .wrap { max-width: 880px; margin: 0 auto; padding: 72px 24px 64px; }
-  .icon { width: 72px; height: 72px; }
-  h1 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; font-weight: 800; font-size: clamp(36px, 6vw, 52px); line-height: 1.02; letter-spacing: -.03em; margin-top: 28px; }
-  .sub { font-size: 18px; line-height: 1.5; color: #AEAEB2; margin-top: 14px; }
+  .icon { width: 56px; height: 56px; }
+  h1 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; font-weight: 700; font-size: clamp(32px, 5vw, 44px); line-height: 1.08; letter-spacing: -.025em; margin-top: 24px; }
+  .sub { font-size: 18px; line-height: 1.5; color: #A1A1A6; margin-top: 12px; }
   .sub a { color: #fff; }
-  .wrap > .term { margin-top: 32px; }
-  .wrap > .guide { margin-top: 16px; }
-  .back { display: inline-block; margin-top: 28px; color: #8E8E93; font-size: 15px; }
+  .wrap > .tcmd { max-width: none; }
+  .wrap > .guide { margin-top: 32px; }
+  .back { display: inline-block; margin-top: 28px; color: #8E8E93; font-size: 15px; text-decoration: none; }
+  .back:hover { color: #fff; }
 </style>
 </head>
 <body>
   <div class="wrap">
     <img class="icon" src="icon.png" alt="">
     <h1>Your download is starting.</h1>
-    <p class="sub">Then follow these four steps. It takes about a minute. If the download doesn't start, <a href="https://github.com/carsonwangg/imessage-wrapped/releases/latest/download/iMessage-Wrapped.dmg">click here</a>.</p>
-    <div class="term">
-      <p><b>Comfortable with Terminal?</b> Skip steps 1 to 3. Paste this into Terminal and press Return:</p>
+    <p class="sub">Then follow the steps below. If it doesn't start, <a href="https://github.com/carsonwangg/imessage-wrapped/releases/latest/download/iMessage-Wrapped.dmg">click here</a>.</p>
+    <div class="tcmd">
+      <div class="tcmd-head"><span>Or skip steps 1 to 3 with Terminal</span><a href="/install.sh">View script</a></div>
       <div class="cmd"><code id="install-cmd">curl -fsSL https://texts26.xyz/install | bash</code><button type="button" class="copy" data-copy="install-cmd">Copy</button></div>
-      <p class="small">It downloads the app, puts it in Applications and opens it, with no warning to click through. It never asks for your password. <a href="/install.sh">Read the script</a> first if you like.</p>
     </div>
     <ol class="guide">
       <li>
