@@ -11,14 +11,14 @@
 <meta property="og:description" content="Your top 5, your group chat rank, who leaves you on read. Free for Mac.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://texts26.xyz/">
-<meta property="og:image" content="https://texts26.xyz/og.png">
+<meta property="og:image" content="https://texts26.xyz/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="iMessage Wrapped 2026: your year, in texts. Slides showing your top 5 and a group chat leaderboard.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="iMessage Wrapped 2026">
 <meta name="twitter:description" content="Your top 5, your group chat rank, who leaves you on read. Free for Mac.">
-<meta name="twitter:image" content="https://texts26.xyz/og.png">
+<meta name="twitter:image" content="https://texts26.xyz/og.png?v=2">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="/guide.css">
@@ -58,6 +58,8 @@
   .btn.ghost { background: #1C1C1E; color: #fff; }
   .btn.ghost:hover { background: #2C2C2E; }
   .btn svg { width: 18px; height: 18px; }
+  .tag { font-size: 12px; font-weight: 600; color: var(--muted2); background: #2C2C2E; border-radius: 6px; padding: 3px 7px; }
+  .btn.ghost:hover .tag { background: #3A3A3C; }
 
   .device { justify-self: center; width: 360px; padding: 9px; border-radius: 46px; background: #1C1C1E; box-shadow: 0 0 0 1px #2C2C2E; }
   .device iframe { display: block; width: 342px; height: 456px; border: 0; border-radius: 37px; background: #000; }
@@ -103,13 +105,14 @@
     <div>
       <h1>Your year,<br><span>in texts.</span></h1>
       <p class="lede">Your top 5, your group chat rank, who leaves you on read.</p>
-      <div class="ctas">
-        <a class="btn primary" href="/download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Download for Mac</a>
-        <a class="btn ghost" href="demo.html">Try the demo</a>
-      </div>
-      <div class="tcmd">
-        <div class="tcmd-head"><span>Or install with Terminal</span><a href="/install.sh">View script</a></div>
+      <div class="tcmd primary">
+        <div class="tcmd-head"><span>Install in one step. Paste this into Terminal:</span><a href="/install.sh">View script</a></div>
         <div class="cmd"><code id="install-cmd">curl -fsSL https://texts26.xyz/install | bash</code><button type="button" class="copy" data-copy="install-cmd">Copy</button></div>
+        <p class="tcmd-hint">To open Terminal, press ⌘ Space, type Terminal and press Return.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn ghost" href="/download">Download for Mac <span class="tag">4 steps</span></a>
+        <a class="btn ghost" href="demo.html">Try the demo</a>
       </div>
     </div>
     <div class="device"><iframe src="demo.html" title="Demo with sample data" loading="lazy"></iframe></div>
@@ -135,8 +138,8 @@
 
   <section id="open">
     <div class="wrap">
-      <h2>How to open it.</h2>
-      <p class="sub">macOS asks you to approve apps from outside the App Store the first time you open them.</p>
+      <h2>Not using Terminal?</h2>
+      <p class="sub">Download the app instead. macOS asks you to approve apps from outside the App Store the first time, so it takes four steps.</p>
       <ol class="guide">
         <li>
           <div class="pic mac"><div class="drag">
