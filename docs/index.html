@@ -36,13 +36,23 @@
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
   /* hero */
-  .hero { position: relative; overflow: hidden; padding: 72px 0 88px;
+  .hero { position: relative; overflow: hidden; padding: 32px 0 88px;
     background: radial-gradient(60% 55% at 12% 0%, rgba(94,92,230,.55), transparent 70%),
                 radial-gradient(55% 55% at 100% 100%, rgba(10,132,255,.45), transparent 70%), #05050A; }
   .hero .wrap { display: grid; grid-template-columns: 1fr 380px; gap: 56px; align-items: center; }
+  .hero .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+  .gh { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 18px;
+    background: rgba(255,255,255,.1); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; flex-shrink: 0; }
+  .gh:hover { background: rgba(255,255,255,.16); }
+  .gh svg { width: 17px; height: 17px; }
+  .audit { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 16px;
+    border-radius: 24px; padding: 26px 28px; background: #111113; border: 1px solid var(--rule); }
+  .audit h3 { font-size: 19px; font-weight: 700; }
+  .audit p { font-size: 16px; line-height: 1.5; color: var(--muted2); margin-top: 6px; max-width: 52ch; }
+  .fine a { color: var(--muted2); }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: var(--muted2); }
   .brand img { width: 28px; height: 28px; }
-  h1 { font-family: var(--display); font-weight: 800; font-size: clamp(48px, 7vw, 84px); line-height: .98; letter-spacing: -.035em; margin-top: 28px; }
+  h1 { font-family: var(--display); font-weight: 800; font-size: clamp(48px, 7vw, 84px); line-height: .98; letter-spacing: -.035em; }
   h1 span { background: linear-gradient(100deg, #64D2FF, #0A84FF 45%, #BF5AF2); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .lede { font-size: 20px; line-height: 1.45; color: rgba(255,255,255,.78); margin-top: 22px; max-width: 30ch; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
@@ -96,7 +106,7 @@
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
   @media (max-width: 860px) {
-    .hero { padding: 48px 0 64px; }
+    .hero { padding: 28px 0 64px; } .hero .topbar { margin-bottom: 28px; }
     .hero .wrap { grid-template-columns: 1fr; gap: 48px; }
     .grid { grid-template-columns: 1fr; }
   }
@@ -109,9 +119,12 @@
 <body>
 
 <header class="hero">
+  <div class="wrap topbar">
+    <p class="brand"><img src="icon.png" alt="">iMessage Wrapped 2026</p>
+    <a class="gh" href="https://github.com/carsonwangg/imessage-wrapped"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>View the code</a>
+  </div>
   <div class="wrap">
     <div>
-      <p class="brand"><img src="icon.png" alt="">iMessage Wrapped 2026</p>
       <h1>Your year,<br><span>in texts.</span></h1>
       <p class="lede">Your top 5, your group chat rank, who leaves you on read.</p>
       <div class="ctas">
@@ -120,7 +133,7 @@
           Download for Mac</a>
         <a class="btn ghost" href="demo.html">Try the demo</a>
       </div>
-      <p class="fine">Free. macOS 13 or later, Apple Silicon or Intel. 1.4 MB.</p>
+      <p class="fine">Free and <a href="https://github.com/carsonwangg/imessage-wrapped">open source</a>. macOS 13 or later, Apple Silicon or Intel. 1.4 MB.</p>
     </div>
     <div>
       <div class="device"><iframe src="demo.html" title="Demo with sample data" loading="lazy"></iframe></div>
@@ -164,6 +177,11 @@
         <div class="card"><div class="ic" style="background:rgba(191,90,242,.2)">🗑️</div>
           <h3>Gone when you're done</h3>
           <p>Uninstall from the last slide. It moves the app to the Trash and switches its Full Disk Access back off.</p></div>
+      </div>
+      <div class="audit">
+        <div><h3>Check it yourself</h3>
+          <p>Every line of the app is public on GitHub, so you (or a techy friend) can check exactly what it does with your texts before you run it.</p></div>
+        <a class="btn ghost" href="https://github.com/carsonwangg/imessage-wrapped"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="width:20px;height:20px"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Read the code</a>
       </div>
     </div>
   </section>
