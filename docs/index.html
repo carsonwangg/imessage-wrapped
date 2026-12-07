@@ -58,8 +58,12 @@
   .btn.ghost { background: #1C1C1E; color: #fff; }
   .btn.ghost:hover { background: #2C2C2E; }
   .btn svg { width: 18px; height: 18px; }
-  .tag { font-size: 12px; font-weight: 600; color: var(--muted2); background: #2C2C2E; border-radius: 6px; padding: 3px 7px; }
-  .btn.ghost:hover .tag { background: #3A3A3C; }
+  .alt { font-size: 15px; line-height: 1.5; color: var(--muted); margin-top: 22px; max-width: 520px; }
+  .alt a { color: #F5F5F7; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #545458; }
+  .alt a:hover { text-decoration-color: #F5F5F7; }
+  .nav { display: flex; align-items: center; gap: 24px; }
+  .nav > a:not(.gh) { font-size: 14px; color: var(--muted2); text-decoration: none; }
+  .nav > a:not(.gh):hover { color: #fff; }
 
   .device { justify-self: center; width: 360px; padding: 9px; border-radius: 46px; background: #1C1C1E; box-shadow: 0 0 0 1px #2C2C2E; }
   .device iframe { display: block; width: 342px; height: 456px; border: 0; border-radius: 37px; background: #000; }
@@ -97,7 +101,7 @@
 
 <div class="wrap topbar">
   <p class="brand"><img src="icon.png" alt="">iMessage Wrapped 2026</p>
-  <a class="gh" href="https://github.com/carsonwangg/imessage-wrapped"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="lbl">GitHub</span></a>
+  <nav class="nav"><a href="demo.html">Demo</a><a class="gh" href="https://github.com/carsonwangg/imessage-wrapped"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="lbl">GitHub</span></a></nav>
 </div>
 
 <header class="hero">
@@ -110,10 +114,7 @@
         <div class="cmd"><code id="install-cmd">curl -fsSL https://texts26.xyz/install | bash</code><button type="button" class="copy" data-copy="install-cmd">Copy</button></div>
         <p class="tcmd-hint">To open Terminal, press ⌘ Space, type Terminal and press Return.</p>
       </div>
-      <div class="ctas">
-        <a class="btn ghost" href="/download">Download for Mac <span class="tag">4 steps</span></a>
-        <a class="btn ghost" href="demo.html">Try the demo</a>
-      </div>
+      <p class="alt">Rather not use Terminal? <a href="/download">Download the app instead</a>. macOS makes you approve it the first time, so it takes a few more clicks.</p>
     </div>
     <div class="device"><iframe src="demo.html" title="Demo with sample data" loading="lazy"></iframe></div>
   </div>
@@ -138,8 +139,8 @@
 
   <section id="open">
     <div class="wrap">
-      <h2>Not using Terminal?</h2>
-      <p class="sub">Download the app instead. macOS asks you to approve apps from outside the App Store the first time, so it takes four steps.</p>
+      <h2>Downloading the app instead?</h2>
+      <p class="sub">macOS asks you to approve apps from outside the App Store the first time you open them. Here is what to click.</p>
       <ol class="guide">
         <li>
           <div class="pic mac"><div class="drag">
