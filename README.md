@@ -4,7 +4,7 @@ Your year in texts, as a story you tap through: your top 5, your #1, group chat 
 
 It's a small Mac app (about 1.4 MB). Everything is worked out on your Mac, and nothing is uploaded anywhere.
 
-**[Download](https://github.com/carsonwangg/imessage-wrapped/releases/latest/download/iMessage-Wrapped.zip)** · **[Try the demo with sample data](https://carsonwangg.github.io/imessage-wrapped/demo.html)** · **[Website](https://carsonwangg.github.io/imessage-wrapped/)**
+**[Download](https://github.com/carsonwangg/imessage-wrapped/releases/latest/download/iMessage-Wrapped.zip)** · **[Try the demo with sample data](https://texts26.xyz/demo.html)** · **[Website](https://texts26.xyz/)**
 
 Needs macOS 13 or later. Works on Apple Silicon and Intel Macs.
 
