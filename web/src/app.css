@@ -88,6 +88,9 @@ p, h1, h2 { margin: 0; }
 .arw-share:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .phone.snap { border-radius: 0 !important; }
 .phone.snap .arrows, .phone.snap .bars, .phone.snap .live, .phone.snap .endlink { visibility: hidden; }
+.snapurl { display: none; position: absolute; left: 0; right: 0; top: 0; margin: 0; line-height: 50px; text-align: center; font-size: 17px; font-weight: 500; color: var(--ink2); }
+.snapurl b { font-weight: 700; color: var(--ink); }
+.phone.snap .snapurl { display: block; visibility: visible; }
 .btn svg { vertical-align: -3px; margin-right: 4px; }
 .arw:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 

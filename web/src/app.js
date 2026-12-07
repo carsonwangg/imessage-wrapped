@@ -201,6 +201,7 @@
   var M = D.meta;
   if (D.photos && typeof D.photos === 'object') PHOTOS = D.photos;
   var YEAR = M.year || 2026;
+  var SITE = 'texts26.xyz';   // printed on shared images so friends can make their own
   var OWNER = M.owner_name ? esc(M.owner_name) : 'there';
   var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -725,7 +726,11 @@
       txt(st[0].toUpperCase(), rx, y, 30, 600, '#fff');
       fitTxt(st[1], rx, y + 62, colW, 46, 30, 700, '#fff');
     });
-    txt('Made on my Mac. Nothing uploaded.', W / 2, cy + ch + 130, 34, 500, '#8E8E93', 'center');
+    // footer: where friends can get their own
+    x.font = '500 40px ' + FONT; var a1 = 'Get yours at ', w1 = x.measureText(a1).width;
+    x.font = '700 40px ' + FONT; var w2 = x.measureText(SITE).width;
+    txt(a1, (W - w1 - w2) / 2, cy + ch + 140, 40, 500, '#8E8E93');
+    txt(SITE, (W - w1 - w2) / 2 + w1, cy + ch + 140, 40, 700, '#fff');
     var fname = 'imessage-wrapped-' + YEAR + '.png';
     if (NATIVE) {
       var btn = document.getElementById('save-png');
@@ -753,7 +758,8 @@
     S.map(function (s, i) { return '<section class="slide t-' + (s.opts.theme || 'blue') + '" data-i="' + i + '" aria-hidden="true">' + s.html + '</section>'; }).join('') +
     '<div class="arrows" id="arrows"><button type="button" class="arw prev" id="arw-prev" aria-label="Previous slide">' + ARW_L + '</button>' +
     (NATIVE ? '<button type="button" class="arw-share" id="arw-share" aria-label="Share this slide">' + SHARE_IC + '<span>Share</span></button>' : '') +
-    '<button type="button" class="arw next" id="arw-next" aria-label="Next slide">' + ARW_R + '</button></div>';
+    '<button type="button" class="arw next" id="arw-next" aria-label="Next slide">' + ARW_R + '</button>' +
+    '<p class="snapurl" aria-hidden="true">Get yours at <b>' + SITE + '</b></p></div>';
   var slides = phone.querySelectorAll('.slide');
   Array.prototype.forEach.call(slides, function (el) {
     Array.prototype.forEach.call(el.querySelectorAll('.pop'), function (p, i) { p.style.setProperty('--i', i); });
