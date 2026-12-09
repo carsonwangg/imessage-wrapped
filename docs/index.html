@@ -22,6 +22,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="/guide.css">
+<script defer src="/track.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/copy.js"></script>
 <style>
@@ -119,10 +120,10 @@
       <p class="private code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4"/></svg><span><b>Open source.</b> Every line of the app is public, so you can see exactly what it does with your texts. <a href="https://github.com/carsonwangg/imessage-wrapped">Read the code on GitHub</a>.</span></p>
       <div class="tcmd primary">
         <div class="tcmd-head"><span>Install in one step. Paste this into Terminal:</span><a href="/install.sh">View script</a></div>
-        <div class="cmd"><code id="install-cmd">curl -fsSL https://texts26.xyz/install | bash</code><button type="button" class="copy" data-copy="install-cmd">Copy</button></div>
+        <div class="cmd"><code id="install-cmd">curl -fsSL https://texts26.xyz/install | bash</code><button type="button" class="copy" data-copy="install-cmd" data-track="Copy install command">Copy</button></div>
         <p class="tcmd-hint">To open Terminal, press ⌘ Space, type Terminal and press Return.</p>
       </div>
-      <p class="alt">Rather not use Terminal? <a href="/download">Download the app instead</a>. macOS makes you approve it the first time, so it takes a few more clicks.</p>
+      <p class="alt">Rather not use Terminal? <a href="/download" data-track="Download click" data-where="instead link">Download the app instead</a>. macOS makes you approve it the first time, so it takes a few more clicks.</p>
     </div>
     <div class="device"><iframe src="demo.html" title="Demo with sample data" loading="lazy"></iframe></div>
   </div>
@@ -186,7 +187,7 @@
           <p class="cap"><b>Turn on Full Disk Access.</b>So it can read your Messages history. The app takes you to the right switch. You only do all this once.</p>
         </li>
       </ol>
-      <div class="ctas"><a class="btn primary" href="/download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Download for Mac</a></div>
+      <div class="ctas"><a class="btn primary" href="/download" data-track="Download click" data-where="bottom button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Download for Mac</a></div>
     </div>
   </section>
 </main>
